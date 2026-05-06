@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control-M 3D Dependency Graph</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- Barra lateral                                                        -->
+  <!-- ------------------------------------------------------------------ -->
+  <aside id="sidebar">
+    <h1>Control-M<br/><span>3D Dependency Graph</span></h1>
+
+    <!-- Estado -->
+    <section id="graph-status">
+      <div id="status-indicator" class="status-dot loading"></div>
+      <span id="status-text">Cargando grafo...</span>
+    </section>
+
+    <!-- Busqueda -->
+    <section class="sidebar-section">
+      <h2>Buscar job</h2>
+      <label>Datacenter
+        <select id="filter-dc"><option value="">Todos</option></select>
+      </label>
+      <label>Aplicacion
+        <input type="text" id="filter-app" placeholder="ej. CARTAS" list="app-list" autocomplete="off" />
+        <datalist id="app-list"></datalist>
+      </label>
+      <label>Job name
+        <input type="text" id="filter-job" placeholder="ej. ACC0001" />
+      </label>
+      <button id="btn-search">Buscar y agregar al grafo</button>
+    </section>
+
+    <!-- Analisis -->
+    <section class="sidebar-section">
+      <h2>Analisis</h2>
+      <button id="btn-bottlenecks">Cuellos de botella</button>
+      <button id="btn-cycles">Mostrar ciclos</button>
+      <button id="btn-cross-dc">Cross-datacenter</button>
+    </section>
+
+    <!-- Controles camara -->
+    <section class="sidebar-section">
+      <h2>Vista</h2>
+      <button id="btn-reset-cam">Centrar camara</button>
+      <button id="btn-clear-colors">Quitar resalte</button>
+      <button id="btn-clear-all">Limpiar grafo</button>
+    </section>
+
+    <!-- Leyenda -->
+    <section class="sidebar-section" id="legend">
+      <h2>Leyenda de colores</h2>
+      <div class="legend-item"><span class="dot" style="background:#4a7de8"></span>PROD_BCO</div>
+      <div class="legend-item"><span class="dot" style="background:#3fb577"></span>PROD_FIFCH</div>
+      <div class="legend-item"><span class="dot" style="background:#d4774e"></span>PROD_FIFREG</div>
+      <div class="legend-item"><span class="dot" style="background:#888"></span>EXTERNAL</div>
+      <div class="legend-item"><span class="dot" style="background:#fff"></span>Seleccionado</div>
+      <div class="legend-item"><span class="dot" style="background:#ffd166"></span>Ancestros (dependencias)</div>
+      <div class="legend-item"><span class="dot" style="background:#06d6a0"></span>Descendientes (impacto)</div>
+    </section>
+  </aside>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- Panel de detalle (desliza desde la derecha)                         -->
+  <!-- ------------------------------------------------------------------ -->
+  <div id="detail-panel">
+    <button id="detail-close">&times;</button>
+    <h2 id="detail-title">--</h2>
+    <div id="detail-body"></div>
+    <div id="detail-actions">
+      <button id="btn-impact-fwd">Ver impacto (descendientes)</button>
+      <button id="btn-impact-bwd">Ver dependencias (ancestros)</button>
+      <button id="btn-expand-neighbors">Expandir vecinos directos</button>
+    </div>
+    <div id="detail-stats" class="stat-box"></div>
+  </div>
+
+  <!-- ------------------------------------------------------------------ -->
+  <!-- Canvas 3D principal                                                  -->
+  <!-- ------------------------------------------------------------------ -->
+  <main id="main-panel">
+    <!-- Barra superior de info -->
+    <div id="top-bar">
+      <span id="graph-info">--</span>
+      <span id="node-count-badge"></span>
+    </div>
+
+    <!-- Contenedor del grafo 3D -->
+    <div id="cy"></div>
+
+    <!-- Info overlay de analisis -->
+    <div id="info-panel" style="display:none">
+      <button id="info-close">&times;</button>
+      <div id="info-content"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" style="display:none"></div>
+  </main>
+
+  <!-- Scripts (sin CDN) -->
+  <script src="/static/3d-force-graph.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
